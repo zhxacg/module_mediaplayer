@@ -1639,7 +1639,11 @@ public final class VideoMediaxPlayer extends VideoBasePlayer {
         public void onLoadCanceled(EventTime eventTime, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
 
             if (LogUtil.DEBUG) {
-                LogUtil.log(TAG, "onLoadCanceled -> loadEventInfo.loadDurationMs = " + loadEventInfo.loadDurationMs + ", loadEventInfo.elapsedRealtimeMs = " + loadEventInfo.elapsedRealtimeMs);
+                LogUtil.log(TAG, "onLoadCanceled -> loadEventInfo.loadDurationMs = " + loadEventInfo.loadDurationMs + ", loadEventInfo.elapsedRealtimeMs = " + loadEventInfo.elapsedRealtimeMs + ", isPrepared = " + isPrepared);
+            }
+
+            if (!isPrepared) {
+                onEvent(PlayerType.KernelType.MEDIA_V3, PlayerType.EventType.LOAD_CANCELED);
             }
         }
 
@@ -1647,7 +1651,11 @@ public final class VideoMediaxPlayer extends VideoBasePlayer {
         public void onLoadStarted(EventTime eventTime, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, int i) {
 
             if (LogUtil.DEBUG) {
-                LogUtil.log(TAG, "onLoadStarted -> loadEventInfo.loadDurationMs = " + loadEventInfo.loadDurationMs + ", loadEventInfo.elapsedRealtimeMs = " + loadEventInfo.elapsedRealtimeMs + ", i = " + i);
+                LogUtil.log(TAG, "onLoadStarted -> loadEventInfo.loadDurationMs = " + loadEventInfo.loadDurationMs + ", loadEventInfo.elapsedRealtimeMs = " + loadEventInfo.elapsedRealtimeMs + ", i = " + i + ", isPrepared = " + isPrepared);
+            }
+
+            if (!isPrepared) {
+                onEvent(PlayerType.KernelType.MEDIA_V3, PlayerType.EventType.LOAD_STARTED);
             }
         }
 
@@ -1655,7 +1663,11 @@ public final class VideoMediaxPlayer extends VideoBasePlayer {
         public void onLoadCompleted(EventTime eventTime, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
 
             if (LogUtil.DEBUG) {
-                LogUtil.log(TAG, "onLoadCompleted -> loadEventInfo.loadDurationMs = " + loadEventInfo.loadDurationMs + ", loadEventInfo.elapsedRealtimeMs = " + loadEventInfo.elapsedRealtimeMs);
+                LogUtil.log(TAG, "onLoadCompleted -> loadEventInfo.loadDurationMs = " + loadEventInfo.loadDurationMs + ", loadEventInfo.elapsedRealtimeMs = " + loadEventInfo.elapsedRealtimeMs + ", isPrepared = " + isPrepared);
+            }
+
+            if (!isPrepared) {
+                onEvent(PlayerType.KernelType.MEDIA_V3, PlayerType.EventType.LOAD_COMPLETED);
             }
 
             if (LogUtil.DEBUG) {
@@ -1876,12 +1888,9 @@ public final class VideoMediaxPlayer extends VideoBasePlayer {
                 LogUtil.log(TAG, "onLoadError -> loadUrl = " + loadEventInfo.dataSpec.uri + ", errorMessage = " + e.getMessage(), e);
             }
 
-            // 资源失败
-            if (e instanceof HttpDataSource.InvalidResponseCodeException) {
-                stop();
-                onEvent(PlayerType.KernelType.MEDIA_V3, PlayerType.EventType.STOP);
-                onEvent(PlayerType.KernelType.MEDIA_V3, PlayerType.EventType.ERROR_STREAM_SOURCE);
-            }
+//            // 资源失败
+//            if (e instanceof HttpDataSource.InvalidResponseCodeException) {
+//            }
         }
 
         @Override

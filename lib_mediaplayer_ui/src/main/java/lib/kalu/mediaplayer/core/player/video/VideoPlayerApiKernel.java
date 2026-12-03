@@ -1007,21 +1007,42 @@ public interface VideoPlayerApiKernel extends VideoPlayerApiListener,
         }
         // // 检测：启播超时      case PlayerType.EventType.INIT:
         // 初始化准备
-        else if (playState == PlayerType.EventType.READY) {
+        else if (playState == PlayerType.EventType.INIT) {
             if (LogUtil.DEBUG) {
                 String url = getStartArgs().getUrl();
-                LogUtil.log(TAG, "nextEvent,  PlayerType.EventType.READY, url = " + url);
+                LogUtil.log(TAG, "nextEvent,  PlayerType.EventType.INIT, url = " + url);
             }
 
-            // TODO: 2026/8/14
-//                                    boolean showSpeed = args.isShowSpeed();
-//                                    if (showSpeed) {
-//                                        kernelApi.sendMessageSpeedUpdate(kernel, false);
-//                                    }
             long timeMillis = System.currentTimeMillis();
-            int connectTimeoutMs = getStartArgs().getTimeoutConfiguration().getConnectTimeoutMs();
+            int connectTimeoutMs = getStartArgs()
+                    .getTimeoutConfiguration()
+                    .getConnectTimeoutMs();
             videoKernel.removeAllMessages();
-            videoKernel.sendMessageConnectTimeout(kernelType, timeMillis, connectTimeoutMs, false);
+            videoKernel.sendMessageLoadTimeout(
+                    kernelType,
+                    timeMillis,
+                    connectTimeoutMs,
+                    false
+            );
+        }
+        // 播放器内部有重试策略， 重试需要重试timeoutF
+        else if (playState == PlayerType.EventType.LOAD_STARTED) {
+            if (LogUtil.DEBUG) {
+                String url = getStartArgs().getUrl();
+                LogUtil.log(TAG, "nextEvent,  PlayerType.EventType.LOAD_STARTED, url = " + url);
+            }
+
+            long timeMillis = System.currentTimeMillis();
+            int connectTimeoutMs = getStartArgs()
+                    .getTimeoutConfiguration()
+                    .getConnectTimeoutMs();
+            videoKernel.removeAllMessages();
+            videoKernel.sendMessageLoadTimeout(
+                    kernelType,
+                    timeMillis,
+                    connectTimeoutMs,
+                    false
+            );
         }
         // 轮训：视频进度条
         else if (playState == PlayerType.EventType.MEDIA_INFO_PREPARE) {

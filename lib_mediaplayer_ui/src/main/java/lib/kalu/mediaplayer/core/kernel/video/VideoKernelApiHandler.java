@@ -16,7 +16,7 @@ public interface VideoKernelApiHandler extends VideoKernelApiBase, VideoKernelAp
 
     String TAG = "VideoKernelApiHandler22";
     int WHAT_PlayWhenReadyDelayedTime = 1000;
-    int WHAT_ConnectTimeout = 2000;
+    int WHAT_LoadTimeout = 2000;
     int WHAT_CheckPreparedPlaying = 3000;
     int WHAT_ProgressUpdate = 4000;
     int WHAT_BufferingTimeout = 5000;
@@ -54,50 +54,50 @@ public interface VideoKernelApiHandler extends VideoKernelApiBase, VideoKernelAp
         }
     }
 
-    default void sendMessageConnectTimeout(@PlayerType.KernelType.Value int kernelType, long timeMillis, long timeout, boolean delay) {
+    default void sendMessageLoadTimeout(@PlayerType.KernelType.Value int kernelType, long timeMillis, long timeout, boolean delay) {
 
         if (LogUtil.DEBUG) {
-            LogUtil.log(TAG, "sendMessageConnectTimeout ->");
+            LogUtil.log(TAG, "sendMessageLoadTimeout ->");
         }
 
         try {
             Handler handler = getHandler();
             if (null == handler) {
                 if (LogUtil.DEBUG) {
-                    LogUtil.log(TAG, "sendMessageConnectTimeout -> warning: handler null");
+                    LogUtil.log(TAG, "sendMessageLoadTimeout -> warning: handler null");
                 }
                 return;
             }
             Message message = Message.obtain();
-            message.what = WHAT_ConnectTimeout;
+            message.what = WHAT_LoadTimeout;
             message.arg1 = kernelType;
             message.obj = new long[]{timeMillis, timeout};
             handler.sendMessageDelayed(message, delay ? 1000 : 0);
         } catch (Exception e) {
             if (LogUtil.DEBUG) {
-                LogUtil.log(TAG, "sendMessageConnectTimeout -> Exception " + e.getMessage());
+                LogUtil.log(TAG, "sendMessageLoadTimeout -> Exception " + e.getMessage());
             }
         }
     }
 
-    default void removeMessagesConnectTimeout() {
+    default void removeMessagesLoadTimeout() {
 
         if (LogUtil.DEBUG) {
-            LogUtil.log(TAG, "removeMessagesConnectTimeout ->");
+            LogUtil.log(TAG, "removeMessagesLoadTimeout ->");
         }
 
         try {
             Handler handler = getHandler();
             if (null == handler) {
                 if (LogUtil.DEBUG) {
-                    LogUtil.log(TAG, "removeMessagesConnectTimeout -> warning: handler null");
+                    LogUtil.log(TAG, "removeMessagesLoadTimeout -> warning: handler null");
                 }
                 return;
             }
-            handler.removeMessages(WHAT_ConnectTimeout);
+            handler.removeMessages(WHAT_LoadTimeout);
         } catch (Exception e) {
             if (LogUtil.DEBUG) {
-                LogUtil.log(TAG, "removeMessagesConnectTimeout -> Exception " + e.getMessage());
+                LogUtil.log(TAG, "removeMessagesLoadTimeout -> Exception " + e.getMessage());
             }
         }
     }
@@ -412,9 +412,9 @@ public interface VideoKernelApiHandler extends VideoKernelApiBase, VideoKernelAp
                 initDecoderPlayWhenReadyDelayed((Context) msg.obj);
             }
             // 网络超时
-            else if (msg.what == WHAT_ConnectTimeout) {
+            else if (msg.what == WHAT_LoadTimeout) {
                 if (LogUtil.DEBUG) {
-                    LogUtil.log(TAG, "formatMessage -> WHAT_ConnectTimeout");
+                    LogUtil.log(TAG, "formatMessage -> WHAT_LoadTimeout");
                 }
 
                 if (isPrepared()) {
@@ -433,7 +433,7 @@ public interface VideoKernelApiHandler extends VideoKernelApiBase, VideoKernelAp
                         LogUtil.log(TAG, "formatMessage -> warning: connect timeout");
                     }
                 } else {
-                    sendMessageConnectTimeout(msg.arg1, start, timeout, true);
+                    sendMessageLoadTimeout(msg.arg1, start, timeout, true);
                 }
             }
             // 解决部分盒子不回调 info code=3

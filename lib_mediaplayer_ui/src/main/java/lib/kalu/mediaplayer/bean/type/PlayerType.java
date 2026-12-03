@@ -131,6 +131,11 @@ public @interface PlayerType {
         int RETRY_URL_OTHER = 3_701; // 重试其他url
         int RETRY_URL_SELF = 3_702; // 重试其他url
 
+        // 加载
+        int LOAD_STARTED = 4001;
+        int LOAD_CANCELED = 4002;
+        int LOAD_COMPLETED = 4003;
+
         @Documented
         @Retention(CLASS)
         @Target({METHOD, PARAMETER, FIELD, LOCAL_VARIABLE, ANNOTATION_TYPE, PACKAGE})
@@ -177,6 +182,9 @@ public @interface PlayerType {
                 ERROR_TIMEOUT_BUFFER, // 缓冲超时
                 ERROR_INIT, // 初始化错误
                 ERROR_DECODE, // 解码
+                LOAD_STARTED,
+                LOAD_CANCELED,
+                LOAD_COMPLETED
         })
         @interface Value {
         }
