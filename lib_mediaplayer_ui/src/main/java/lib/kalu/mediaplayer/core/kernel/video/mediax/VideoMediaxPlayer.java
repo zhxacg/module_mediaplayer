@@ -31,6 +31,7 @@ import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DataSpec;
 import androidx.media3.datasource.DefaultDataSource;
 import androidx.media3.datasource.FileDataSource;
+import androidx.media3.datasource.HttpDataSource;
 import androidx.media3.datasource.ResolvingDataSource;
 import androidx.media3.datasource.cache.CacheDataSink;
 import androidx.media3.datasource.cache.CacheDataSource;
@@ -1872,7 +1873,14 @@ public final class VideoMediaxPlayer extends VideoBasePlayer {
         @Override
         public void onLoadError(EventTime eventTime, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, IOException e, boolean b) {
             if (LogUtil.DEBUG) {
-                LogUtil.log(TAG, "onLoadError -> message = " + e.getMessage() + ", loadUrl = " + loadEventInfo.dataSpec.uri);
+                LogUtil.log(TAG, "onLoadError -> loadUrl = " + loadEventInfo.dataSpec.uri + ", errorMessage = " + e.getMessage(), e);
+            }
+
+            // 资源失败
+            if (e instanceof HttpDataSource.InvalidResponseCodeException) {
+                stop();
+                onEvent(PlayerType.KernelType.MEDIA_V3, PlayerType.EventType.STOP);
+                onEvent(PlayerType.KernelType.MEDIA_V3, PlayerType.EventType.ERROR_STREAM_SOURCE);
             }
         }
 
