@@ -1917,6 +1917,9 @@ public final class VideoMediaxPlayer extends VideoBasePlayer {
                         // false：无默认网络，或互联网连接尚未通过验证
                         // null：无法判断
                         Boolean internetAvailable = NetworkUtil.checkInternetAvailable(context);
+                        if (LogUtil.DEBUG) {
+                            LogUtil.log(TAG, "onPlayerError -> internetAvailable = " + internetAvailable);
+                        }
 
                         int event = Boolean.FALSE.equals(internetAvailable)
                                 ? PlayerType.EventType.ERROR_NETWORK
