@@ -15,48 +15,6 @@
 -dontwarn com.google.j2objc.annotations.RetainedWith
 -dontwarn javax.annotation.CheckForNull
 
-# 保护主动抛出异常
-#-keepattributes Exceptions
-#-keepattributes Exceptions,SourceFile,LineNumberTable
-
-## 移除所有log
-#-dontwarn lib.kalu.mediaplayer.util.LogUtil
-#-dontwarn lib.kalu.mediax.util.MediaLogUtil
-#-dontwarn lib.kalu.exoplayer2.util.ExoLogUtil
-#-dontwarn lib.kalu.vlc.util.VlcLogUtil
-#-dontwarn lib.kalu.ijkplayer.util.IjkLogUtil
-#-assumenosideeffects class lib.kalu.mediaplayer.util.LogUtil {
-#    public final void log(java.lang.String);
-#    public final void log(java.lang.String, java.lang.String);
-#    public final void log(java.lang.String, java.lang.Throwable);
-#    public final void log(java.lang.String, java.lang.String, java.lang.Throwable);
-#}
-#-assumenosideeffects class lib.kalu.mediax.util.MediaLogUtil {
-#    public final void log(java.lang.String);
-#    public final void log(java.lang.String, java.lang.Throwable);
-#}
-#-assumenosideeffects class lib.kalu.exoplayer2.util.ExoLogUtil {
-#    public final void log(java.lang.String);
-#    public final void log(java.lang.String, java.lang.Throwable);
-#}
-#-assumenosideeffects class lib.kalu.vlc.util.VlcLogUtil {
-#    public final void log(java.lang.String);
-#    public final void log(java.lang.String, java.lang.Throwable);
-#}
-#-assumenosideeffects class lib.kalu.ijkplayer.util.IjkLogUtil {
-#    public final void log(java.lang.String);
-#    public final void log(java.lang.String, java.lang.Throwable);
-#}
-#
-#-assumenosideeffects class android.util.Log {
-#    public static int d(...);
-#    public static int v(...);
-#    public static int i(...);
-#    public static int w(...);
-#    public static int e(...);
-#    public static int wtf(...);
-#}
-
 # 保护泛型
 -keepattributes Signature
 
@@ -65,6 +23,48 @@
 #-keep @interface * {
 #    *;
 #}
+
+# 保护主动抛出异常
+#-keepattributes Exceptions
+#-keepattributes Exceptions,SourceFile,LineNumberTable
+
+## 移除所有log
+-assumenosideeffects class android.util.Log {
+    public static int d(...);
+    public static int v(...);
+    public static int i(...);
+    public static int w(...);
+    public static int e(...);
+    public static int wtf(...);
+}
+
+-dontwarn lib.kalu.mediaplayer.util.LogUtil
+-dontwarn lib.kalu.mediax.util.MediaLogUtil
+-dontwarn lib.kalu.exoplayer2.util.ExoLogUtil
+-dontwarn lib.kalu.vlc.util.VlcLogUtil
+-dontwarn lib.kalu.ijkplayer.util.IjkLogUtil
+-assumenosideeffects class lib.kalu.mediaplayer.util.LogUtil {
+    public static void log(java.lang.String);
+    public static void log(java.lang.String, java.lang.String);
+    public static void log(java.lang.String, java.lang.Throwable);
+    public static void log(java.lang.String, java.lang.String, java.lang.Throwable);
+}
+-assumenosideeffects class lib.kalu.mediax.util.MediaLogUtil {
+    public static void log(java.lang.String);
+    public static void log(java.lang.String, java.lang.Throwable);
+}
+-assumenosideeffects class lib.kalu.exoplayer2.util.ExoLogUtil {
+    public static void log(java.lang.String);
+    public static void log(java.lang.String, java.lang.Throwable);
+}
+-assumenosideeffects class lib.kalu.vlc.util.VlcLogUtil {
+    public static void log(java.lang.String);
+    public static void log(java.lang.String, java.lang.Throwable);
+}
+-assumenosideeffects class lib.kalu.ijkplayer.util.IjkLogUtil {
+    public static void log(java.lang.String);
+    public static void log(java.lang.String, java.lang.Throwable);
+}
 
 #-keep class xx.xx.xx.*        本包下的类名保持
 #-keep class xx.xx.xx.**       把本包和所含子包下的类名都保持

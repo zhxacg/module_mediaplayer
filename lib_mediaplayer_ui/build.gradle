@@ -29,7 +29,7 @@ android {
         release {
             minifyEnabled true
             consumerProguardFiles 'consumer-rules.pro'
-            proguardFiles 'proguard-rules.pro', 'consumer-rules.pro'
+            proguardFiles 'proguard-rules.pro'
 //            minifyEnabled false
 //            consumerProguardFiles 'consumer-rules.pro'
         }
