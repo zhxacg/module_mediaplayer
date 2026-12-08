@@ -5,6 +5,15 @@
 # 指定package模糊字典
 -packageobfuscationdictionary proguard-rules-dict-mini.txt
 
+# 保护泛型
+-keepattributes Signature
+
+# 保护注解
+-keepattributes *Annotation*,InnerClasses,EnclosingMethod
+#-keep @interface * {
+#    *;
+#}
+
 
 -keep class lib.kalu.mediaplayer.core.component.** {
      public <methods>;

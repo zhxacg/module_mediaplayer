@@ -15,15 +15,6 @@
 -dontwarn com.google.j2objc.annotations.RetainedWith
 -dontwarn javax.annotation.CheckForNull
 
-# 保护泛型
--keepattributes Signature
-
-# 保护注解
--keepattributes *Annotation*,InnerClasses,EnclosingMethod
-#-keep @interface * {
-#    *;
-#}
-
 # 保护主动抛出异常
 #-keepattributes Exceptions
 #-keepattributes Exceptions,SourceFile,LineNumberTable
