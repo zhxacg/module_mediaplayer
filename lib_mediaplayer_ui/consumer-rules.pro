@@ -29,14 +29,14 @@
 #-keepattributes Exceptions,SourceFile,LineNumberTable
 
 ## 移除所有log
--assumenosideeffects class android.util.Log {
-    public static int d(...);
-    public static int v(...);
-    public static int i(...);
-    public static int w(...);
-    public static int e(...);
-    public static int wtf(...);
-}
+#-assumenosideeffects class android.util.Log {
+#    public static int d(...);
+#    public static int v(...);
+#    public static int i(...);
+#    public static int w(...);
+#    public static int e(...);
+#    public static int wtf(...);
+#}
 
 -dontwarn lib.kalu.mediaplayer.util.LogUtil
 -dontwarn lib.kalu.mediax.util.MediaLogUtil
