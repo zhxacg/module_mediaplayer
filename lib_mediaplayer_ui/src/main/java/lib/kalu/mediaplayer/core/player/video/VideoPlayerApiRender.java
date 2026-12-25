@@ -140,6 +140,7 @@ public interface VideoPlayerApiRender extends VideoPlayerApiBase, VideoPlayerApi
 
     default void releaseRender() {
         try {
+            setVideoRender(null);
             ViewGroup renderGroup = getBaseVideoViewGroup();
             if (null == renderGroup) {
                 if (LogUtil.DEBUG) {
@@ -179,12 +180,17 @@ public interface VideoPlayerApiRender extends VideoPlayerApiBase, VideoPlayerApi
                 }
                 return;
             }
-            int childCount = renderGroup.getChildCount();
-            if (childCount > 0) {
-                if (LogUtil.DEBUG) {
-                    LogUtil.log("VideoPlayerApiRender", "initRender -> error: renderGroup childCount > 0");
+            VideoRenderApi render = searchVideoRender();
+            if (render != null && VideoRenderFactoryManager.matches(render, args.getRenderType())) {
+                // 保留 Surface 和回调，断开旧内核，等新播放器创建后再绑定。
+                if (render.getVideoKernel() != getVideoKernel()) {
+                    render.setVideoKernel(null);
                 }
+                setVideoRender(render);
                 return;
+            }
+            if (render != null) {
+                releaseRender();
             }
             Context context = getBaseContext();
             int renderType = args.getRenderType();

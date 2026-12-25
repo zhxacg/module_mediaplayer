@@ -678,14 +678,14 @@ public final class VideoMediaxPlayer extends VideoBasePlayer {
                 }
                 return;
             }
-            mExoPlayer.clearVideoSurface();
-            if (null == surface) {
-                if (LogUtil.DEBUG) {
-                    LogUtil.log(TAG, "setSurface -> error: surface null");
-                }
+            if (surface == null) {
+                mExoPlayer.clearVideoSurface();
+            } else if (surface.isValid()) {
+                // 直接替换输出，避免先切换到空 Surface。
+                mExoPlayer.setVideoSurface(surface);
+            } else {
                 return;
             }
-            mExoPlayer.setVideoSurface(surface);
             if (LogUtil.DEBUG) {
                 LogUtil.log(TAG, "setSurface -> completed");
             }
@@ -1424,8 +1424,7 @@ public final class VideoMediaxPlayer extends VideoBasePlayer {
                     LogUtil.log(TAG, "release -> error: mExoPlayer null");
                 }
             } else {
-                mExoPlayer.setVideoSurface(null);
-                mExoPlayer.stop();
+                // release 自行清理输出和解码器，无需再次 stop 或切换 Surface。
                 mExoPlayer.release();
                 mExoPlayer = null;
             }

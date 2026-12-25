@@ -65,14 +65,13 @@ public interface VideoPlayerApiKernel extends VideoPlayerApiListener,
     default void start(StartArgs startArgs) {
         try {
 
-            // fixbug
+            // 同类型换台保留渲染视图，旧内核仍按原流程停止并释放。
+            StartArgs previous = getStartArgs();
             boolean prepared = isPrepared();
-            if (LogUtil.DEBUG) {
-                LogUtil.log(TAG, "start -> prepared = " + prepared);
-            }
-            if (prepared) {
+            boolean kernelChanged = previous != null && previous.getKernelType() != startArgs.getKernelType();
+            if (prepared || kernelChanged) {
                 stop(false);
-                release(false, false);
+                releaseKernel();
             }
 
             // 初始化kernel
@@ -85,12 +84,6 @@ public interface VideoPlayerApiKernel extends VideoPlayerApiListener,
             initRender(startArgs);
             if (LogUtil.DEBUG) {
                 LogUtil.log(TAG, "start -> initRender, videoRender = " + getVideoRender());
-            }
-
-            // 关联 kernel & Render
-            attachRenderKernel();
-            if (LogUtil.DEBUG) {
-                LogUtil.log(TAG, "start -> attachRenderKernel");
             }
 
             // 初始化参数
@@ -552,6 +545,8 @@ public interface VideoPlayerApiKernel extends VideoPlayerApiListener,
             Context context = getBaseContext();
             kernel.initHandler();
             kernel.checkDecoder(context, startArgs);
+            // 复用的 Surface 可能已就绪，必须等播放器创建后再绑定。
+            attachRenderKernel();
             kernel.initDecoder(context, startArgs);
         } catch (Exception e) {
             if (LogUtil.DEBUG) {
